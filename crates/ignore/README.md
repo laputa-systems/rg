@@ -4,8 +4,6 @@ The ignore crate provides a fast recursive directory iterator that respects
 various filters such as globs, file types and `.gitignore` files. This crate
 also provides lower level direct access to gitignore and file type matchers.
 
-[![](https://img.shields.io/crates/v/ignore.svg)](https://crates.io/crates/ignore)
-
 Dual-licensed under MIT or the [UNLICENSE](https://unlicense.org/).
 
 ### Documentation
@@ -14,11 +12,13 @@ Dual-licensed under MIT or the [UNLICENSE](https://unlicense.org/).
 
 ### Usage
 
-Add this to your `Cargo.toml`:
+This fork publishes the crate as `laputa-ignore` (library name `ignore`) with
+`make publish`, not to crates.io. Add this to your `Cargo.toml`, with the
+registry that serves it set through `registry = "..."`:
 
 ```toml
 [dependencies]
-ignore = "0.4"
+ignore = { package = "laputa-ignore", version = "0.4" }
 ```
 
 ### Example

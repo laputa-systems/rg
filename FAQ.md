@@ -82,7 +82,7 @@ Note that the man page's documentation for options is equivalent to the output
 shown in `rg --help`. To see more condensed documentation (one line per flag),
 run `rg -h`.
 
-This repository's zip archives do not include the man page. Generate it with
+This repository's tar.xz archives do not include the man page. Generate it with
 the command above.
 
 
@@ -90,7 +90,7 @@ the command above.
 Does ripgrep have support for shell auto-completion?
 </h3>
 
-Yes. This repository's zip archives do not include completion files. Generate
+Yes. This repository's tar.xz archives do not include completion files. Generate
 them with the commands below. A distro package of upstream ripgrep may install
 completions for you. That package is not this fork.
 
@@ -227,9 +227,8 @@ $ rg -P '(\w{10})\1'
 PCRE2 is not available in this build of ripgrep
 ```
 
-The release workflow passes `--features pcre2`. Zips published before the
-next run of that workflow were built without it, so `-P` fails on those
-binaries. Distro packages and `cargo install ripgrep` are upstream
+The release workflow passes `--features pcre2`. Prereleases built from commits
+before `4f0ebac` were built without it, so `-P` fails on those binaries. Distro packages and `cargo install ripgrep` are upstream
 ripgrep, not this fork.
 
 

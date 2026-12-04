@@ -137,7 +137,7 @@ generally speaking):
   enabled with `-P/--pcre2` (use PCRE2 always) or `--auto-hybrid-regex` (use
   PCRE2 only if needed). An alternative syntax is provided via the `--engine
   (default|pcre2|auto)` option. The release workflow builds with the `pcre2`
-  feature. Zips published before the next run of that workflow do not.
+  feature. Prereleases built from commits before `4f0ebac` do not.
 * ripgrep has [rudimentary support for replacements](GUIDE.md#replacements),
   which permit rewriting output based on what was matched.
 * ripgrep supports [searching files in text encodings](GUIDE.md#file-encoding)
@@ -234,14 +234,15 @@ repo](https://github.com/nalgeon/tryxinyminutes).
 The binary name is `rg`.
 
 This repository publishes [prereleases](https://github.com/laputa-systems/rg/releases).
-Each tag is `release-<sha>` and has three tar.xz archives. Each archive contains
-one `rg` binary and no man page or shell completions:
+Each tag is `release-<sha>`. It has three tar.xz archives and a `SHA256SUMS`
+file. Each archive contains one `rg` binary and no man page or shell
+completions:
 
 * `rg-aarch64-apple-darwin.tar.xz`
 * `rg-x86_64-unknown-linux-musl.tar.xz` (static)
 * `rg-aarch64-unknown-linux-musl.tar.xz` (static)
 
-Zips published before the next release workflow run were built without the
+Prereleases built from commits before `4f0ebac` were built without the
 `pcre2` feature. On those binaries, `rg -P` prints
 `PCRE2 is not available in this build of ripgrep` and exits with status 2.
 Windows is not supported.
@@ -251,7 +252,7 @@ ripgrep, not this fork.
 
 ### Building
 
-`rust-toolchain.toml` pins the compiler (`nightly-2026-09-15`). The minimum
+`rust-toolchain.toml` pins the compiler. The minimum
 supported Rust version is 1.96 (`rust-version` in `Cargo.toml`).
 
 ```

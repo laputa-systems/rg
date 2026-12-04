@@ -4,15 +4,20 @@
 `workflow_dispatch`. It does not run when you push a tag, and it does not
 publish to crates.io.
 
-1. Run `cargo test --all` on the commit you want to ship.
+1. Run `make test` on the commit you want to ship, push it, and wait for the
+   `ci` and `lint` workflows to pass on it. The workflow's `preflight` job
+   fails if any other workflow run on that commit is absent, red or incomplete.
 2. Dispatch the `release` workflow on that commit.
 3. The workflow builds `rg` for `aarch64-apple-darwin`,
-   `x86_64-unknown-linux-musl`, and `aarch64-unknown-linux-musl`.
-   The command is `cargo build --locked --release --features pcre2 --bin rg`.
-   `rust-toolchain.toml` selects the compiler.
-4. The workflow rejects a Linux ELF that has an interpreter or a `NEEDED`
-   entry. It then uploads three zip archives and creates the prerelease tag
-   `release-<sha>`.
+   `x86_64-unknown-linux-musl`, and `aarch64-unknown-linux-musl`, with
+   `cargo build --locked --release --features pcre2 --bin rg`. The Linux
+   builds run in the `MUSL_IMAGE` toolchain image with `musl-cargo` and
+   `verify-static-elf`.
+4. The `release` job rejects a Linux ELF that has an interpreter, a `NEEDED`
+   entry, a glibc or `libgcc_s` dependency, or GCC-built objects. It then
+   writes three deterministic tar.xz archives and `SHA256SUMS`, and creates
+   the prerelease tag `release-<sha>`. It fails if the commit is not ahead of
+   the previous release.
 
 Do not `cargo publish` this tree as `ripgrep`. That name is the upstream
 crate. `pkg/brew/ripgrep-bin.rb` and `ci/sha256-releases` still describe

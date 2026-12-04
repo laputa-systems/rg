@@ -4,8 +4,6 @@ Cross platform single glob and glob set matching. Glob set matching is the
 process of matching one or more glob patterns against a single candidate path
 simultaneously, and returning all of the globs that matched.
 
-[![](https://img.shields.io/crates/v/globset.svg)](https://crates.io/crates/globset)
-
 Dual-licensed under MIT or the [UNLICENSE](https://unlicense.org/).
 
 ### Documentation
@@ -14,11 +12,13 @@ Dual-licensed under MIT or the [UNLICENSE](https://unlicense.org/).
 
 ### Usage
 
-Add this to your `Cargo.toml`:
+This fork publishes the crate as `laputa-globset` (library name `globset`) with
+`make publish`, not to crates.io. Add this to your `Cargo.toml`, with the
+registry that serves it set through `registry = "..."`:
 
 ```toml
 [dependencies]
-globset = "0.4"
+globset = { package = "laputa-globset", version = "0.4" }
 ```
 
 ### Features

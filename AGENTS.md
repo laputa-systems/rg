@@ -6,7 +6,7 @@ Fork of ripgrep. The program is the `rg` binary. Windows is not supported.
 
 `make clean` removes this checkout’s build output in `./target`. It refuses symlinks and ordinary files at those paths.
 
-- Test: `cargo test --all` (see README, Running tests).
+- Test: `make test`; lint: `make lint` (the CI entry points).
 - Release build: `cargo build --release`.
 - PCRE2: `cargo build --release --features pcre2`.
 
