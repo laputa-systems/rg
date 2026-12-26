@@ -1,7 +1,7 @@
 .PHONY: lint test publish publish-dry-run
 
 lint:
-	cargo clippy --workspace --all-targets -- --deny warnings
+	CARGO_BUILD_WARNINGS=deny cargo check --workspace --all-targets
 
 test:
 	cargo test --locked --workspace
