@@ -18,6 +18,12 @@ publish:
 publish-dry-run:
 	stuff publish cargo $(LAPUTA_CRATES) --dry-run
 
+# Builds and tests a Linux release linked against the pinned Crabc libc.
+TARGET ?= $(shell uname -m)-unknown-linux-musl
+.PHONY: release
+release:
+	bootstrap/buildlib-tasks tasks/build.xsh $(TARGET)
+
 .PHONY: clean
 clean:
 	@if test -L ./target || { test -e ./target && ! test -d ./target; }; then \
