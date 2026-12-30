@@ -1,26 +1,38 @@
 #[test]
 fn release_builds_pass_pcre2() {
     let workflow = include_str!("../.github/workflows/release.yml");
-    for step in ["Build macOS release", "Build and verify Linux release"] {
-        let command = step_run(workflow, step)
-            .unwrap_or_else(|| panic!("missing step {step}"));
-        let tokens: Vec<&str> = command
-            .split_whitespace()
-            .filter(|token| *token != "\\")
-            .collect();
+    let macos = step_run(workflow, "Build macOS release")
+        .expect("missing step Build macOS release");
+    let macos: Vec<&str> =
+        macos.split_whitespace().filter(|token| *token != "\\").collect();
+    assert_release_flags("macOS", &macos);
+    assert!(macos.contains(&"--target"), "macOS dropped --target: {macos:?}");
+
+    let linux = step_run(workflow, "Build and test the Linux release")
+        .expect("missing step Build and test the Linux release");
+    assert_eq!(linux, "make release TARGET=\"$TARGET\"");
+    let task = include_str!("../tasks/build.xsh");
+    let release = task
+        .lines()
+        .find_map(|line| line.strip_prefix("const RELEASE = ["))
+        .and_then(|line| line.strip_suffix(']'))
+        .expect("tasks/build.xsh must define RELEASE on one line");
+    let release: Vec<&str> =
+        release.split(", ").map(|argument| argument.trim_matches('"')).collect();
+    assert_release_flags("Linux", &release);
+}
+
+fn assert_release_flags(system: &str, arguments: &[&str]) {
+    for pair in [["--features", "pcre2"], ["--bin", "rg"]] {
         assert!(
-            tokens.windows(2).any(|pair| pair == ["--features", "pcre2"]),
-            "{step} must pass --features pcre2: {command}",
+            arguments.windows(2).any(|found| found == pair),
+            "{system} must pass {pair:?}: {arguments:?}",
         );
-        for required in ["--locked", "--release", "--bin", "--target"] {
-            assert!(
-                tokens.contains(&required),
-                "{step} dropped {required}: {command}",
-            );
-        }
+    }
+    for required in ["--locked", "--release"] {
         assert!(
-            tokens.windows(2).any(|pair| pair == ["--bin", "rg"]),
-            "{step} must build bin rg: {command}",
+            arguments.contains(&required),
+            "{system} dropped {required}: {arguments:?}",
         );
     }
 }

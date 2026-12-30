@@ -11,8 +11,9 @@ publish to crates.io.
 3. The workflow builds `rg` for `aarch64-apple-darwin`,
    `x86_64-unknown-linux-musl`, and `aarch64-unknown-linux-musl`, with
    `cargo build --locked --release --features pcre2 --bin rg`. The Linux
-   builds run in the `MUSL_IMAGE` toolchain image with `musl-cargo` and
-   `verify-static-elf`.
+   builds run `make release`: Buildlib links the static Crabc libc pinned in
+   `tasks/crabc.lock.json`, compiles PCRE2 against its headers, and runs the
+   tests linked the same way. CI runs the same command.
 4. The `release` job rejects a Linux ELF that has an interpreter, a `NEEDED`
    entry, a glibc or `libgcc_s` dependency, or GCC-built objects. It then
    writes three deterministic tar.xz archives and `SHA256SUMS`, and creates
