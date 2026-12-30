@@ -1,0 +1,16 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/rg",
+    "id": "RIP-2"
+  },
+  "title": "No security contact for this fork",
+  "priority": "P3",
+  "state": "open",
+  "problem": "The only person named for vulnerability reports is Andrew Gallant, who maintains BurntSushi/ripgrep. He does not publish this fork's prerelease binaries. A report about those binaries has nowhere private to go. Where: `README.md` Vulnerability reporting.",
+  "recommendation": "Publish a contact for this repository and point the README at that contact only. Design: [docs/rfc/RIP-2-security-contact.md](docs/rfc/RIP-2-security-contact.md)",
+  "scope": [
+    "README.md"
+  ]
+}
