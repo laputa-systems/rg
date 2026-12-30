@@ -20,6 +20,6 @@ on panic.
 - Search behavior: `GUIDE.md`
 - Flag questions: `FAQ.md`
 - Publishing binaries: `RELEASE-CHECKLIST.md`
-- Open tickets: `TODO.md`
+- Open tickets: `work/tickets/`
 - Security contact: [RIP-2](docs/rfc/RIP-2-security-contact.md)
 - Help text and the man page: `crates/core/flags/doc/`
