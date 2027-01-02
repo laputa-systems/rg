@@ -275,7 +275,14 @@ The release workflow passes `--features pcre2`. To build that locally:
 cargo build --release --features pcre2
 ```
 
-That feature uses `pkg-config` to find PCRE2. If that fails, the build
+On an Apple Silicon Mac, `make linux` builds the static ARM64 Linux binary of the
+checked-out commit, without uncommitted edits, as `target/linux/rg`. It runs
+the release workflow's build in a [ctrs](https://github.com/joshuarli/ctrs)
+container on a copy of the source. It needs `xsh` and a ctrs that has the
+`workspace` command; pass `CTRS=PATH` to choose one. `ctrs volume rm
+rg-linux-cache` discards its cached crates and dependencies.
+
+The `pcre2` feature uses `pkg-config` to find PCRE2. If that fails, the build
 compiles PCRE2 and links it statically. Set `PCRE2_SYS_STATIC=1` to force
 static linking, or build a `*-unknown-linux-musl` target. A musl build that
 also enables PCRE2 needs `musl-gcc`.
