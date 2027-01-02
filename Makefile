@@ -10,6 +10,12 @@ lint:
 test:
 	$(CARGO) test --locked --workspace
 
+# Static Linux rg of the checked-out commit, built on a Mac with ctrs.
+CTRS ?= ctrs
+.PHONY: linux
+linux:
+	xsh scripts/linux-build.xsh -- --ctrs "$(CTRS)"
+
 LAPUTA_CRATES := -p laputa-globset -p laputa-ignore
 
 publish:
